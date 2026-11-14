@@ -57,11 +57,15 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-latin-400-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin-400-normal.woff2" crossorigin />
   <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/heritage.css" />
+  <link rel="preload" as="image" href="media/home/hero.jpg" media="not all and (orientation: portrait) and (max-width: 1024px)" />
+  <link rel="preload" as="image" href="media/home/hero-pt.jpg" media="(orientation: portrait) and (max-width: 1024px)" />
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n-auto="0a4470d64e">Skip to content</a>
-<header class="hd" role="banner">
+<header class="hd site-header" role="banner">
   <div class="w">
     <a class="lg" href="index.html" aria-label="Mozumder home"><img src="assets/logo-mark.png" alt="" width="40" height="44" />Mozumder</a>
     <nav class="nav" id="nav" aria-label="Primary">
@@ -82,22 +86,97 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1">
-<section class="w hero center">
-  <span class="ey" data-i18n="hero.eyebrow">Streamlined Logistics, Accelerated Growth</span>
-  <h1><span data-i18n="hero.h1.l1">Moving Bangladesh&rsquo;s</span> <span data-i18n="hero.h1.l2">industry forward &mdash;</span> <em><span data-i18n="hero.h1.l3.a">on time,</span> <span data-i18n="hero.h1.l3.b">every time.</span></em></h1>
-  <p class="mu" data-i18n="hero.lead">Since 2008, Mozumder has delivered reliable transportation, freight forwarding, heavy equipment and corporate supply to the country&rsquo;s most demanding shippers. A diversified fleet, a disciplined team, a single commitment: your cargo, handled right.</p>
-  <div class="btns" style="justify-content: center">
-    <a class="btn" href="services.html"><span data-i18n="hero.cta.primary">Explore Services</span></a>
-    <a class="btn o" href="contact.html"><span data-i18n="hero.cta.secondary">Talk to a Specialist</span></a>
+<!-- Film stage (fixed; driven by js/home/home.js) -->
+<div class="stage" aria-hidden="true">
+  <div class="layer" data-layer="hero"><video muted loop playsinline preload="none" data-poster="media/home/hero.jpg" data-src-lg="media/home/hero-lg.mp4" data-src-pt="media/home/hero-pt.mp4"></video></div>
+  <div class="layer" data-layer="sea" data-seq="sea" data-frames="72"><canvas class="seq"></canvas></div>
+  <div class="layer" data-layer="port"><video muted loop playsinline preload="none" data-poster="media/home/port.jpg" data-src-lg="media/home/port-lg.mp4" data-src-pt="media/home/port-pt.mp4"></video></div>
+  <div class="layer" data-layer="handoff" data-seq="handoff" data-frames="72"><canvas class="seq"></canvas></div>
+  <div class="layer" data-layer="road"><video muted loop playsinline preload="none" data-poster="media/home/road.jpg" data-src-lg="media/home/road-lg.mp4" data-src-pt="media/home/road-pt.mp4"></video></div>
+  <div class="layer" data-layer="rise" data-seq="rise" data-frames="72"><canvas class="seq"></canvas></div>
+  <div class="layer" data-layer="map">
+    <canvas class="webgl"></canvas>
+    <div class="hub-label" data-hub="ctg"><div class="hl" data-i18n-auto="a478b5ab35"><b>Chattogram</b><span>HQ &middot; Port operations</span></div></div>
+    <div class="hub-label" data-hub="dhk"><div class="hl" data-i18n-auto="8d1a666451"><b>Dhaka</b><span>Corporate supply &amp; distribution</span></div></div>
+    <div class="hub-label" data-hub="syl"><div class="hl" data-i18n-auto="159c392201"><b>Sylhet</b><span>Regional hub</span></div></div>
+    <div class="hub-label" data-hub="khl"><div class="hl" data-i18n-auto="c35b5c820a"><b>Khulna</b><span>Regional hub</span></div></div>
   </div>
-</section>
-<section class="w">
-  <video class="ph hero-media" autoplay muted loop playsinline preload="metadata" poster="media/home/hero.jpg" aria-label="A container ship heading out to sea at sunset">
-    <source src="media/home/hero-lg.mp4" type="video/mp4" />
-  </video>
+  <div class="stage-shade"></div>
+  <div class="stage-grain"></div>
+</div>
+
+<nav class="chapter-rail" aria-label="Story chapters">
+  <a href="#main" data-i18n-auto="ebbba840a7"><i></i><span>Arrival</span></a>
+  <a href="#ch-sea" data-i18n-auto="b5f5d6f301"><i></i><span>Sea freight</span></a>
+  <a href="#ch-port" data-i18n-auto="0e7c62d680"><i></i><span>Port &amp; C&amp;F</span></a>
+  <a href="#ch-handoff" data-i18n-auto="88afe85b8f"><i></i><span>Quay to road</span></a>
+  <a href="#ch-road" data-i18n-auto="e83f8453b1"><i></i><span>Inland</span></a>
+  <a href="#ch-network" data-i18n-auto="c1bd4e110f"><i></i><span>Network</span></a>
+</nav>
+
+<main class="cinema">
+<section id="main" tabindex="-1" class="chapter ch-hero" data-chapter="hero">
+  <div class="w hero-copy">
+    <span class="ey" data-i18n="hero.eyebrow">Streamlined Logistics, Accelerated Growth</span>
+    <h1>
+      <span class="line"><span data-i18n="hero.h1.l1">Moving Bangladesh&rsquo;s</span></span>
+      <span class="line"><span data-i18n="hero.h1.l2">industry forward &mdash;</span></span>
+      <span class="line"><span><em><span class="accent" data-i18n="hero.h1.l3.a">on time,</span> <span data-i18n="hero.h1.l3.b">every time.</span></em></span></span>
+    </h1>
+    <p class="lead" data-i18n="hero.lead">Since 2008, Mozumder has delivered reliable transportation, freight forwarding, heavy equipment and corporate supply to the country&rsquo;s most demanding shippers. A diversified fleet, a disciplined team, a single commitment: your cargo, handled right.</p>
+    <div class="hero-ctas">
+      <a class="btn y" href="services.html"><span data-i18n="hero.cta.primary">Explore Services</span></a>
+      <a class="btn ghost" href="contact.html"><span data-i18n="hero.cta.secondary">Talk to a Specialist</span></a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num">17<span class="plus">+</span></div><div class="label" data-i18n="stat.years">Years of Service</div></div>
+      <div class="stat"><div class="num">100<span class="plus">+</span></div><div class="label" data-i18n="stat.clients">Industrial Clients</div></div>
+      <div class="stat"><div class="num">6</div><div class="label" data-i18n="stat.concerns">Specialized Concerns</div></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#ch-sea" data-i18n-auto="1e2727bd8f"><span>Scroll to follow the cargo</span><i aria-hidden="true"></i></a>
 </section>
 
+<section id="ch-sea" class="chapter" data-chapter="sea" style="--len: 340vh">
+  <div class="w">
+    <article class="panel"><span class="ch-num" data-i18n-auto="b084dfd397">01 &mdash; Sea freight</span><h2 data-i18n-auto="3d051843ab">Booked, documented and on the water.</h2><p data-i18n-auto="8aa865de6d">Carrier booking, consolidation and shipping documentation arranged end to end &mdash; FCL and LCL, across sea, air and road.</p></article>
+    <article class="panel right"><span class="ch-num" data-i18n-auto="a75a22ddbf">Shipping agent</span><h3 data-i18n-auto="d1c1d167df">Your agent at Chattogram port.</h3><p data-i18n-auto="bd5ca8da67">Port agency representation for vessel calls, berthing formalities and port authority liaison &mdash; through Mozumder Freight Associate, our highest-volume concern.</p><a class="panel-link" href="services.html" data-i18n-auto="694a914547">Freight services <span aria-hidden="true">&rarr;</span></a></article>
+  </div>
+</section>
+
+<section id="ch-port" class="chapter" data-chapter="port" style="--len: 260vh">
+  <div class="w">
+    <article class="panel"><span class="ch-num" data-i18n-auto="7c1f55a789">02 &mdash; Port &amp; customs</span><h2 data-i18n-auto="f0de478145">Cleared at Chattogram.</h2><p data-i18n-auto="71afb0e802">40+ years of C&amp;F experience &mdash; classification, duties and compliance handled end to end, so cargo leaves the port instead of waiting at it.</p></article>
+    <article class="panel right"><span class="ch-num" data-i18n-auto="213428ba09">Since 1984</span><h3 data-i18n-auto="fd301149c7">Nasha Enterprise Limited</h3><p data-i18n-auto="0b5f7a457f">Our C&amp;F agent, with a 40+ year reputation for best-in-class customs clearing.</p><a class="panel-link" href="sister-concerns.html" data-i18n-auto="2a8e66700c">Meet the group <span aria-hidden="true">&rarr;</span></a></article>
+  </div>
+</section>
+
+<section id="ch-handoff" class="chapter" data-chapter="handoff" style="--len: 320vh">
+  <div class="w">
+    <article class="panel"><span class="ch-num" data-i18n-auto="fa1a7b5362">03 &mdash; Quay to road</span><h2 data-i18n-auto="5ac300a710">From the crane straight onto the chassis.</h2><p data-i18n-auto="60842dc3c8">Containers leave the quay on Mozumder prime movers &mdash; 20ft and 40ft configurations, up to 5-axle trailers.</p></article>
+    <article class="panel right"><span class="ch-num" data-i18n-auto="076d42fa3e">Project cargo</span><h3 data-i18n-auto="2e636d4758">Heavy, oversized, remote.</h3><p data-i18n-auto="1dd4a8d473">Low-bed and high-bed trailers and heavy cranes for the remote corners of the country &mdash; handled by Mozumder Logistics Limited.</p><a class="panel-link" href="fleet.html" data-i18n-auto="b94ba2a298">See the fleet <span aria-hidden="true">&rarr;</span></a></article>
+  </div>
+</section>
+
+<section id="ch-road" class="chapter" data-chapter="road" style="--len: 260vh">
+  <div class="w">
+    <article class="panel"><span class="ch-num" data-i18n-auto="c8994a49aa">04 &mdash; Inland transportation</span><h2 data-i18n-auto="18d4c0f689">200+ vehicles. Moving around the clock.</h2><p data-i18n-auto="7816348f59">Nationwide road freight &mdash; containers, flatbeds, tippers and tankers. Operations run 24/7, weekends included.</p></article>
+    <article class="panel right panel-stats"><div data-i18n-auto="7426080b72"><b>20<em>ft</em></b><span>Container haul</span></div><div data-i18n-auto="0e76e2acd4"><b>40<em>ft</em></b><span>Trailer, 4 &amp; 5 axle</span></div><div data-i18n-auto="52b89a8a5b"><b>23<em>ft</em></b><span>Covered van</span></div><div data-i18n-auto="cc86a6da97"><b>12</b><span>Wheeler / prime mover</span></div></article>
+  </div>
+</section>
+
+<section id="ch-network" class="chapter" data-chapter="network" data-layers="rise,map" style="--len: 440vh">
+  <div class="w">
+    <article class="panel"><span class="ch-num" data-i18n-auto="48dbee3549">05 &mdash; Nationwide network</span><h2 data-i18n-auto="503afd653e">Four hubs. One network, end to end.</h2><p data-i18n-auto="be2d76c914">From the Chattogram port through the Dhaka industrial corridor to Sylhet and Khulna &mdash; our dispatch network sits on the country&rsquo;s busiest lanes.</p></article>
+    <article class="panel right map-panel">
+      <ul class="hub-list"><li data-i18n-auto="0b8935a22f"><b>Chattogram</b> headquarters &amp; port operations</li><li data-i18n-auto="fb601d5f19"><b>Dhaka</b> corporate supply &amp; distribution</li><li data-i18n-auto="d206677799"><b>Sylhet &amp; Khulna</b> regional hubs</li><li data-i18n-auto="d889885796"><b>64 districts</b> on-demand lanes</li></ul>
+      <a class="btn y" href="contact.html">Check your lane</a>
+    </article>
+  </div>
+</section>
+</main>
+
+<div class="after-cinema">
 <section class="w sec stack" aria-label="Key figures">
   <div class="head"><span class="ey" data-i18n-auto="58c76110f0">By the numbers</span><h2 data-i18n-auto="8a3a61c0ae">Operational scale, earned one shipment at a time.</h2></div>
   <div class="grid">
@@ -105,17 +184,6 @@
       <div class="it s"><div class="num">100+</div><div class="mu" data-i18n-auto="d7674a7779">Industrial clients served</div></div>
       <div class="it s"><div class="num">6</div><div class="mu" data-i18n-auto="4b3b50e4ae">Specialized sister concerns</div></div>
       <div class="it s"><div class="num">40+</div><div class="mu" data-i18n-auto="c414e55230">Years of C&amp;F experience</div></div>
-  </div>
-</section>
-
-<section class="w stack" style="padding-bottom: clamp(56px, 8vw, 96px)">
-  <div class="head"><span class="ey">Follow the cargo</span><h2>From open water to the factory gate.</h2></div>
-  <div class="grid">
-      <article class="it"><div class="no" data-i18n-auto="b084dfd397">01 &mdash; Sea freight</div><h3 data-i18n-auto="3d051843ab">Booked, documented and on the water.</h3><p class="mu sm-t" data-i18n-auto="8aa865de6d">Carrier booking, consolidation and shipping documentation arranged end to end &mdash; FCL and LCL, across sea, air and road.</p></article>
-      <article class="it"><div class="no" data-i18n-auto="7c1f55a789">02 &mdash; Port &amp; customs</div><h3 data-i18n-auto="f0de478145">Cleared at Chattogram.</h3><p class="mu sm-t" data-i18n-auto="71afb0e802">40+ years of C&amp;F experience &mdash; classification, duties and compliance handled end to end, so cargo leaves the port instead of waiting at it.</p></article>
-      <article class="it"><div class="no" data-i18n-auto="fa1a7b5362">03 &mdash; Quay to road</div><h3 data-i18n-auto="5ac300a710">From the crane straight onto the chassis.</h3><p class="mu sm-t" data-i18n-auto="60842dc3c8">Containers leave the quay on Mozumder prime movers &mdash; 20ft and 40ft configurations, up to 5-axle trailers.</p></article>
-      <article class="it"><div class="no" data-i18n-auto="c8994a49aa">04 &mdash; Inland transportation</div><h3 data-i18n-auto="18d4c0f689">200+ vehicles. Moving around the clock.</h3><p class="mu sm-t" data-i18n-auto="7816348f59">Nationwide road freight &mdash; containers, flatbeds, tippers and tankers. Operations run 24/7, weekends included.</p></article>
-      <article class="it"><div class="no" data-i18n-auto="48dbee3549">05 &mdash; Nationwide network</div><h3 data-i18n-auto="503afd653e">Four hubs. One network, end to end.</h3><p class="mu sm-t" data-i18n-auto="be2d76c914">From the Chattogram port through the Dhaka industrial corridor to Sylhet and Khulna &mdash; our dispatch network sits on the country&rsquo;s busiest lanes.</p></article>
   </div>
 </section>
 
@@ -173,7 +241,6 @@
     <a class="btn" href="contact.html#quote-form"><span data-i18n="cta.quote">Get a Quote</span></a>
   </div>
 </section>
-</main>
 
 <footer class="ft gr" role="contentinfo">
   <div class="w">
@@ -199,10 +266,12 @@
     <div class="legal"><div data-i18n-auto="c70dca8bce">&copy; <span data-year></span> Mozumder. All rights reserved.</div></div>
   </div>
 </footer>
+</div><!-- /.after-cinema -->
 <a class="wa-float" href="https://wa.me/8801711885411" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg><span data-i18n-auto="8eb8a88ae3">Chat on WhatsApp</span></a>
 <script src="js/i18n-bn.js"></script>
 <script src="js/enhance-v2.js"></script>
 <script src="js/heritage.js"></script>
 <script src="js/alerts.js"></script>
+<script src="js/home/home.js"></script>
 </body>
 </html>
