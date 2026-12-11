@@ -64,7 +64,9 @@ html.cinema-on, html.cinema-on body { background: #040a1a; }
 .hub-label span { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-bright); }
 
 /* ---------- Chapters ---------- */
-.cinema { position: relative; z-index: 2; color: #fff; }
+/* main.cinema, not .cinema: home.js also puts a "cinema" class on the site
+   header, and this rule must never pull the header out of its fixed layer. */
+main.cinema { position: relative; z-index: 2; color: #fff; }
 .chapter { position: relative; }
 .chapter[data-chapter]:not(.ch-hero) {
   min-height: var(--len, 300vh);
@@ -196,7 +198,7 @@ html:not(.in-cinema) .chapter-rail { opacity: 0; pointer-events: none; }
   border-bottom-color: rgba(255,255,255,.08);
 }
 .site-header.cinema .brand { color: #fff; }
-@media (min-width: 721px) {
+@media (min-width: 1101px) {
   .site-header.cinema .nav-menu a { color: rgba(255,255,255,.9); }
   .site-header.cinema .nav-menu a:hover,
   .site-header.cinema .nav-menu a.active { color: var(--gold-bright); }

@@ -450,9 +450,9 @@ body.lang-bn .lead {
    at every width while the header is transparent. */
 .site-header:not(.is-solid) .brand { color: #fff; }
 
-/* The nav links only sit on the hero above the mobile breakpoint. Below it
-   .nav-menu becomes a fixed white panel, where the dark colours are right. */
-@media (min-width: 721px) {
+/* The nav links only sit on the hero when the full menu shows (above 1100px).
+   Below it .nav-menu becomes a fixed white panel, where the dark colours are right. */
+@media (min-width: 1101px) {
   .site-header:not(.is-solid) .nav-menu a { color: rgba(255,255,255,.92); }
   .site-header:not(.is-solid) .nav-menu a:hover,
   .site-header:not(.is-solid) .nav-menu a.active { color: var(--gold-bright, #ffb547); }
@@ -724,4 +724,24 @@ html { scroll-padding-top: calc(var(--nav-h) + 18px); }
 .service-card.featured:focus-visible,
 .site-header:not(.is-solid) :focus-visible {
   outline-color: var(--gold-bright);
+}
+
+/* ---------- Phone menu open ----------
+   While the menu panel is open the header becomes a solid white bar, so the
+   bar and the panel read as one surface instead of a strip of hero photo
+   above a white sheet. "body .site-header.site-header" outranks the film
+   header rules in home.css (.site-header.cinema.is-solid), which load later. */
+@media (max-width: 1100px) {
+  body .site-header.site-header.menu-open {
+    background: var(--white);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-bottom-color: var(--hairline);
+  }
+  body .site-header.site-header.menu-open .brand { color: var(--ink-deep); }
+  body .site-header.site-header.menu-open .lang-switch {
+    color: var(--ink-deep);
+    background: rgba(10,31,77,.06);
+    border-color: rgba(10,31,77,.12);
+  }
+  .site-header.menu-open .nav-menu { max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; }
 }

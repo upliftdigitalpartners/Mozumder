@@ -27,6 +27,7 @@
     const setNav = (open) => {
       navMenu.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (header) header.classList.toggle('menu-open', open);
     };
     navToggle.addEventListener('click', () => {
       setNav(!navMenu.classList.contains('open'));
@@ -39,10 +40,7 @@
       navToggle.focus();
     });
     navMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
+      a.addEventListener('click', () => setNav(false));
     });
   }
 
