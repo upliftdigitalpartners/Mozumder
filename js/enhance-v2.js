@@ -107,7 +107,12 @@
     "svc.transport":  { en: "Inland Transportation",   bn: "অভ্যন্তরীণ পরিবহন" },
     "svc.customs":    { en: "Customs Clearing",        bn: "কাস্টমস ক্লিয়ারিং" },
     "svc.forwarding": { en: "Freight Forwarding",      bn: "ফ্রেইট ফরওয়ার্ডিং" },
-    "svc.shipagent":  { en: "Shipping Agent",          bn: "শিপিং এজেন্ট" },
+    "svc.shipagent":  { en: "Shipping / Port Agent",   bn: "শিপিং / পোর্ট এজেন্ট" },
+    "svc.nvocc":      { en: "NVOCC / Consolidator",    bn: "এনভিওসিসি / কনসলিডেটর" },
+    "svc.charter":    { en: "Ship Chartering & Ship Broker", bn: "শিপ চার্টারিং ও শিপ ব্রোকার" },
+    "svc.demo":       { en: "Demolition / Scrap Vessel Agent", bn: "ডেমোলিশন / স্ক্র্যাপ জাহাজ এজেন্ট" },
+    "svc.project":    { en: "Project Cargo Handling",  bn: "প্রজেক্ট কার্গো হ্যান্ডলিং" },
+    "svc.commission": { en: "Commission Agent",        bn: "কমিশন এজেন্ট" },
     "svc.imports":    { en: "Exclusive Imports",       bn: "এক্সক্লুসিভ আমদানি" },
     "svc.corporate":  { en: "Corporate Supply",        bn: "কর্পোরেট সরবরাহ" },
     "svc.other":      { en: "Other / not sure",        bn: "অন্যান্য" }
