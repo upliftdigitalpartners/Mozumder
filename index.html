@@ -119,7 +119,6 @@
     <video muted loop playsinline preload="none" data-poster="media/home/hero.jpg"
            data-src-lg="media/home/hero-lg.mp4" data-src-pt="media/home/hero-pt.mp4"></video>
   </div>
-  <div class="layer" data-layer="sea" data-seq="sea" data-frames="72"><canvas class="seq"></canvas></div>
   <div class="layer" data-layer="port">
     <video muted loop playsinline preload="none" data-poster="media/home/port.jpg"
            data-src-lg="media/home/port-lg.mp4" data-src-pt="media/home/port-pt.mp4"></video>
@@ -181,7 +180,8 @@
 </section>
 
 <!-- =========== 01 SEA FREIGHT =========== -->
-<section id="ch-sea" class="chapter" data-chapter="sea" style="--len: 340vh">
+<!-- Sea freight keeps the hero's ship-at-sea footage rather than a scene of its own. -->
+<section id="ch-sea" class="chapter" data-chapter="sea" data-layers="hero" style="--len: 340vh">
   <div class="container">
     <article class="panel">
       <span class="ch-num" data-i18n-auto="b084dfd397">01 &mdash; Sea freight</span>

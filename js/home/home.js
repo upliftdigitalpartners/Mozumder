@@ -223,6 +223,13 @@
     const c = vh * 0.5, f = vh * 0.5;   // crossfade over half a screen around the centre
     let owner = 0;
     settling = false;
+    // A layer can belong to more than one chapter (Sea freight reuses the
+    // hero footage). Adjacent chapters cross-fade with complementary weights,
+    // so a shared layer adds them up (staying fully visible through the
+    // handover) and is applied once at the end, instead of the later chapter
+    // overwriting it.
+    const want = {};
+    const show = (n, o) => { want[n] = Math.min(1, (want[n] || 0) + o); };
 
     chapters.forEach((sec, i) => {
       const g = geo[i];
@@ -251,8 +258,8 @@
       if (name === 'network') {
         // Drone rises into the stars, then the 3D map takes over.
         const mapIn = smooth(0.38, 0.52, p);
-        setOpacity(layers.rise, w);
-        setOpacity(mapLayer, w * mapIn);
+        show('rise', w);
+        show('map', w * mapIn);
         if (layers.rise && layers.rise.seq && w > 0) { layers.rise.seq.size(); layers.rise.seq.draw(clamp(p / 0.5), moving); }
         if (map) {
           map.setActive(w * mapIn > 0.01);
@@ -261,11 +268,12 @@
       } else {
         lay.forEach((n) => {
           const L = layers[n];
-          setOpacity(L, w);
+          show(n, w);
           if (L && L.seq && w > 0) { L.seq.size(); L.seq.draw(p, moving); }
         });
       }
     });
+    Object.keys(layers).forEach((n) => setOpacity(layers[n], want[n] || 0));
 
     // Rail + header state.
     const ct = contentTop - y;
