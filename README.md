@@ -132,8 +132,12 @@ attaches them to the cards; the animated line drawings stay as the fallback.
   landscape) and, except `hub`, `-pt` (608×1080 portrait cut at the source's
   full resolution, centred on the subject) for phones held upright, plus a
   JPG poster each.
-- `seq/sea`, `seq/handoff`, `seq/rise` — 72-frame WebP sequences (`lg`
-  landscape / `pt` portrait) that scrub with the scroll position.
+- `seq/handoff`, `seq/rise` — 72-frame WebP sequences (`lg`
+  landscape / `pt` portrait) that scrub with the scroll position. The
+  Sea freight chapter has no sequence of its own: it keeps the `hero` footage.
+  Its old hull tracking shot (`seq/sea`) was removed in December 2026 at the
+  client's request; the frames remain in git history, and the source renders
+  on `media-raw` were not touched.
 
 ## Homepage
 
